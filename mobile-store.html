@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNAL — Premium Mobiles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink: #0d0d0d;
+            --paper: #f5f2ee;
+            --accent: #e8420a;
+            --accent2: #1a1a2e;
+            --muted: #888580;
+            --card-bg: #ffffff;
+            --border: rgba(13,13,13,0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 48px;
+            background: rgba(245,242,238,0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--ink); }
+
+        .nav-cta {
+            background: var(--ink);
+            color: var(--paper) !important;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 13px !important;
+            letter-spacing: 1px !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            padding: 140px 48px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1.5px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(72px, 8vw, 120px);
+            line-height: 0.92;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            color: var(--ink);
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--muted);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 400px;
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .btn-ghost:hover { border-color: var(--ink); }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-mockup {
+            width: 260px;
+            height: 520px;
+            background: var(--accent2);
+            border-radius: 44px;
+            position: relative;
+            box-shadow: 40px 60px 100px rgba(13,13,13,0.18), 0 0 0 1px rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        .phone-screen {
+            width: 230px;
+            height: 470px;
+            background: linear-gradient(160deg, #1a1a2e, #16213e, #0f3460);
+            border-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .phone-badge {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px;
+            letter-spacing: 4px;
+            color: #fff;
+        }
+
+        .phone-sub-text {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+        }
+
+        .phone-price-tag {
+            margin-top: 20px;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .hero-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.07;
+            top: -60px;
+            right: -80px;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 3;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+
+        .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+
+        .hero-tag-1 { top: 80px; right: 20px; }
+        .hero-tag-2 { bottom: 100px; left: 20px; }
+
+        /* ── MARQUEE ── */
+        .marquee-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            background: var(--ink);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 32px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ── PRODUCTS ── */
+        .section {
+            padding: 100px 48px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 56px;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 56px;
+            line-height: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .view-all {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .view-all:hover { color: var(--accent); border-color: var(--accent); }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(13,13,13,0.12);
+        }
+
+        .product-card:nth-child(2) { margin-top: 40px; }
+
+        .card-img-wrap {
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.04) 100%);
+        }
+
+        .card-img-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+        }
+
+        .product-card:nth-child(1) .card-img-bg { background: radial-gradient(circle, #e8420a 0%, transparent 70%); }
+        .product-card:nth-child(2) .card-img-bg { background: radial-gradient(circle, #3b82f6 0%, transparent 70%); }
+        .product-card:nth-child(3) .card-img-bg { background: radial-gradient(circle, #a855f7 0%, transparent 70%); }
+
+        .card-phone-render {
+            width: 110px;
+            height: 200px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 12px 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .card-phone-render { transform: scale(1.05) rotate(-2deg); }
+
+        .product-card:nth-child(1) .card-phone-render { background: linear-gradient(160deg, #1c1c1e, #2c2c2e); }
+        .product-card:nth-child(2) .card-phone-render { background: linear-gradient(160deg, #16213e, #0f3460); }
+        .product-card:nth-child(3) .card-phone-render { background: linear-gradient(160deg, #1a0a2e, #2d1b69); }
+
+        .render-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .render-line {
+            width: 40px;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+            margin: 6px 0;
+        }
+
+        .render-camera {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .render-camera::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--ink);
+            color: var(--paper);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 100px;
+            z-index: 2;
+        }
+
+        .product-card:nth-child(2) .card-badge {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .card-brand {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .card-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .card-spec {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 1px;
+            color: var(--ink);
+        }
+
+        .card-price span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--muted);
+            vertical-align: super;
+        }
+
+        .card-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--ink);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-btn:hover { background: var(--accent); transform: scale(1.08); }
+
+        .card-btn svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--ink);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 400;
+            z-index: 999;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ── BRAND STRIP ── */
+        .brands {
+            padding: 60px 48px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brands-label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .brands-row {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .brand-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--border);
+            transition: color 0.2s;
+            cursor: default;
+        }
+
+        .brand-name:hover { color: var(--ink); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            color: rgba(255,255,255,0.5);
+            padding: 40px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .footer-logo span { color: var(--accent); }
+
+        .footer-copy { font-size: 13px; }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: #fff; }
+
+        /* ── CART COUNTER ── */
+        .cart-bubble {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(232,66,10,0.4);
+            transition: transform 0.2s;
+            z-index: 90;
+        }
+
+        .cart-bubble:hover { transform: scale(1.1); }
+        .cart-bubble svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 22px;
+            height: 22px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 500;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--paper);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+            .hero-visual { display: none; }
+            .products-grid { grid-template-columns: 1fr; }
+            .product-card:nth-child(2) { margin-top: 0; }
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            .section { padding: 60px 24px; }
+            footer { flex-direction: column; gap: 24px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✓ Added to cart</div>
+
+    <!-- CART BUBBLE -->
+    <div class="cart-bubble" id="cart-bubble" title="View Cart">
+        <svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="cart-count" id="cart-count">0</div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#">SIGN<span>AL</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Mobiles</a></li>
+            <li><a href="#">Offers</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#" class="nav-cta">Shop Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">New Arrivals 2025</div>
+            <h1>NEXT<em>GEN</em>PHONES</h1>
+            <p class="hero-sub">The finest smartphones from the world's leading brands. Unbeatable deals, delivered to your door.</p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Browse Collection</button>
+                <button class="btn-ghost">View Offers</button>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">Models</div>
+                </div>
+                <div>
+                    <div class="stat-num">48H</div>
+                    <div class="stat-label">Delivery</div>
+                </div>
+                <div>
+                    <div class="stat-num">2yr</div>
+                    <div class="stat-label">Warranty</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-blob"></div>
+            <div class="hero-tag hero-tag-1">
+                <div class="tag-dot"></div>
+                <span>Free Shipping Today</span>
+            </div>
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="phone-badge">SIGNAL</div>
+                    <div class="phone-sub-text">Premium Store</div>
+                    <div class="phone-price-tag">From $799</div>
+                </div>
+            </div>
+            <div class="hero-tag hero-tag-2">
+                <span>⭐ 4.9 — 12,000 reviews</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="marquee">
+            <span class="marquee-item"><span class="marquee-dot"></span>Apple iPhone 15 Pro</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Samsung Galaxy S24</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>OnePlus 12</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Google Pixel 9</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Sony Xperia 1 VI</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Nothing Phone 2</span>
+            <!-- duplicate for seamless loop -->
+            <span class="marquee-item"><span class="marquee-dot"></span>Apple iPhone 15 Pro</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Samsung Galaxy S24</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>OnePlus 12</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Google Pixel 9</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Sony Xperia 1 VI</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Nothing Phone 2</span>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <div class="section-eyebrow">Featured Collection</div>
+                <div class="section-title">TOP<br>PICKS</div>
+            </div>
+            <a href="#" class="view-all">View All →</a>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- iPhone -->
+            <div class="product-card">
+                <div class="card-badge">Best Seller</div>
+                <div class="card-img-wrap">
+                    <div class="card-img-bg"></div>
+                    <div class="card-phone-render">
+                        <div class="render-brand">iPhone</div>
+                        <div class="render-line"></div>
+                        <div class="render-camera"></div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-brand">Apple</div>
+                    <div class="card-name">iPhone 15</div>
+                    <div class="card-spec">A17 Pro · 48MP · Titanium</div>
+                    <div class="card-footer">
+                        <div class="card-price"><span>$</span>999</div>
+                        <button class="card-btn add-btn" aria-label="Add to cart">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung -->
+            <div class="product-card">
+                <div class="card-badge">Hot Deal</div>
+                <div class="card-img-wrap">
+                    <div class="card-img-bg"></div>
+                    <div class="card-phone-render">
+                        <div class="render-brand">Galaxy</div>
+                        <div class="render-line"></div>
+                        <div class="render-camera"></div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-brand">Samsung</div>
+                    <div class="card-name">Galaxy S24</div>
+                    <div class="card-spec">Snapdragon 8 Gen 3 · 200MP</div>
+                    <div class="card-footer">
+                        <div class="card-price"><span>$</span>899</div>
+                        <button class="card-btn add-btn" aria-label="Add to cart">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus -->
+            <div class="product-card">
+                <div class="card-badge">New</div>
+                <div class="card-img-wrap">
+                    <div class="card-img-bg"></div>
+                    <div class="card-phone-render">
+                        <div class="render-brand">OnePlus</div>
+                        <div class="render-line"></div>
+                        <div class="render-camera"></div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-brand">OnePlus</div>
+                    <div class="card-name">OnePlus 12</div>
+                    <div class="card-spec">Snapdragon 8 Gen 3 · 50MP</div>
+                    <div class="card-footer">
+                        <div class="card-price"><span>$</span>799</div>
+                        <button class="card-btn add-btn" aria-label="Add to cart">
+                            <svg width="18" height="18" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BRANDS -->
+    <div class="brands">
+        <div class="brands-label">Our Brands</div>
+        <div class="brands-row">
+            <div class="brand-name">APPLE</div>
+            <div class="brand-name">SAMSUNG</div>
+            <div class="brand-name">ONEPLUS</div>
+            <div class="brand-name">GOOGLE</div>
+            <div class="brand-name">SONY</div>
+            <div class="brand-name">NOTHING</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">SIGN<span>AL</span></div>
+        <div class="footer-copy">© 2025 Signal Store. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+    </footer>
+
+    <script>
+        let count = 0;
+        const toastEl = document.getElementById('toast');
+        const countEl = document.getElementById('cart-count');
+        let toastTimer;
+
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                count++;
+                countEl.textContent = count;
+
+                clearTimeout(toastTimer);
+                toastEl.classList.add('show');
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+
+                btn.style.transform = 'scale(0.85)';
+                setTimeout(() => btn.style.transform = '', 200);
+            });
+        });
+    </script>
+</body>
+</html>
